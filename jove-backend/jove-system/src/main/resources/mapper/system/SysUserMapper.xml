@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jove.system.mapper.SysUserMapper">
+
+    <!-- 分页查询用户列表（关联部门） -->
+    <select id="selectUserPage" resultType="com.jove.system.domain.vo.SysUserVo">
+        SELECT
+            u.id, u.dept_id AS deptId, d.dept_name AS deptName,
+            u.username, u.nickname, u.email, u.phone, u.gender,
+            u.avatar, u.status, u.create_time AS createTime
+        FROM sys_user u
+        LEFT JOIN sys_dept d ON u.dept_id = d.id
+        WHERE u.deleted = 0
+        <if test="query.deptId != null">
+            AND (u.dept_id = #{query.deptId}
+                 OR u.dept_id IN (SELECT id FROM sys_dept WHERE FIND_IN_SET(#{query.deptId}, ancestors)))
+        </if>
+        <if test="query.status != null">
+            AND u.status = #{query.status}
+        </if>
+        <if test="query.keyword != null and query.keyword != ''">
+            AND (u.username LIKE CONCAT('%', #{query.keyword}, '%')
+                 OR u.nickname LIKE CONCAT('%', #{query.keyword}, '%')
+                 OR u.phone LIKE CONCAT('%', #{query.keyword}, '%'))
+        </if>
+        ORDER BY u.id ASC
+    </select>
+
+</mapper>

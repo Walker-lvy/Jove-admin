@@ -1,0 +1,53 @@
+package ${basePackage}.controller;
+
+import com.jove.common.core.PageResult;
+import com.jove.common.core.R;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import ${basePackage}.domain.dto.form.${table.className}Form;
+import ${basePackage}.domain.dto.query.${table.className}Query;
+import ${basePackage}.domain.vo.detail.${table.className}DetailVo;
+import ${basePackage}.service.I${table.className}Service;
+
+@RestController
+@RequestMapping("/${table.moduleName}/${table.businessName}")
+@RequiredArgsConstructor
+public class ${table.className}Controller {
+
+    private final I${table.className}Service service;
+
+    @GetMapping("/list")
+    @PreAuthorize("@ss.hasPermi('${table.moduleName}:${table.businessName}:list')")
+    public R<PageResult<${table.className}DetailVo>> list(${table.className}Query query) {
+        return R.ok(service.list(query));
+    }
+
+    @GetMapping("/{id}")
+    @PreAuthorize("@ss.hasPermi('${table.moduleName}:${table.businessName}:query')")
+    public R<${table.className}DetailVo> getInfo(@PathVariable Long id) {
+        return R.ok(service.getDetail(id));
+    }
+
+    @PostMapping
+    @PreAuthorize("@ss.hasPermi('${table.moduleName}:${table.businessName}:add')")
+    public R<Void> add(@Valid @RequestBody ${table.className}Form form) {
+        service.add(form);
+        return R.ok();
+    }
+
+    @PutMapping
+    @PreAuthorize("@ss.hasPermi('${table.moduleName}:${table.businessName}:edit')")
+    public R<Void> edit(@Valid @RequestBody ${table.className}Form form) {
+        service.edit(form);
+        return R.ok();
+    }
+
+    @DeleteMapping("/{ids}")
+    @PreAuthorize("@ss.hasPermi('${table.moduleName}:${table.businessName}:remove')")
+    public R<Void> remove(@PathVariable Long[] ids) {
+        service.remove(ids);
+        return R.ok();
+    }
+}

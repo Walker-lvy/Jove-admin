@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="013-create-sys-file" author="jove">
+        <comment>创建文件存储记录表</comment>
+
+        <createTable tableName="sys_file" remarks="文件存储记录表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="文件ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="biz_module" type="VARCHAR(64)" remarks="业务模块（如 system/user, file/attachment）"/>
+            <column name="biz_id" type="VARCHAR(64)" remarks="业务实体ID"/>
+            <column name="original_name" type="VARCHAR(255)" remarks="原始文件名">
+                <constraints nullable="false"/>
+            </column>
+            <column name="stored_name" type="VARCHAR(255)" remarks="存储文件名（UUID）">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_path" type="VARCHAR(500)" remarks="存储路径">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_size" type="BIGINT" remarks="文件大小（字节）"/>
+            <column name="file_type" type="VARCHAR(128)" remarks="MIME 类型"/>
+            <column name="file_suffix" type="VARCHAR(20)" remarks="文件后缀"/>
+            <column name="storage_type" type="VARCHAR(20)" defaultValue="local" remarks="存储类型（local/minio/oss）"/>
+            <column name="url" type="VARCHAR(500)" remarks="访问URL"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="上传者"/>
+            <column name="create_time" type="DATETIME" remarks="上传时间"/>
+        </createTable>
+
+        <createIndex tableName="sys_file" indexName="idx_sys_file_biz">
+            <column name="biz_module"/>
+            <column name="biz_id"/>
+        </createIndex>
+        <createIndex tableName="sys_file" indexName="idx_sys_file_create_time">
+            <column name="create_time"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

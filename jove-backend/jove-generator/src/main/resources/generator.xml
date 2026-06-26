@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<generator>
+    <project>
+        <name>jove-admin</name>
+        <basePath>../</basePath>
+        <author>jove</author>
+        <packageName>com.jove</packageName>
+        <moduleName>system</moduleName>
+    </project>
+
+    <datasource>
+        <url>jdbc:mysql://localhost:3306/jove?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=GMT%2B8</url>
+        <username>root</username>
+        <password>123456</password>
+    </datasource>
+
+    <tables>
+        <table tableName="YOUR_TABLE_NAME" tplCategory="crud" businessName="yourEntity">
+            <functionName>功能名称</functionName>
+            <tableComment>表注释</tableComment>
+            <skipColumns>
+                <column>create_by</column>
+                <column>create_time</column>
+                <column>update_by</column>
+                <column>update_time</column>
+                <column>remark</column>
+            </skipColumns>
+        </table>
+    </tables>
+</generator>

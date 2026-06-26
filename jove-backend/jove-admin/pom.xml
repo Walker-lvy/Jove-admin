@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jove</groupId>
+        <artifactId>jove-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>jove-admin</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Jove Admin</name>
+    <description>Jove 启动聚合模块 - Spring Boot Application 入口、配置聚合</description>
+
+    <dependencies>
+        <!-- 业务模块 -->
+        <dependency>
+            <groupId>com.jove</groupId>
+            <artifactId>jove-system</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jove</groupId>
+            <artifactId>jove-job</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jove</groupId>
+            <artifactId>jove-file</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jove</groupId>
+            <artifactId>jove-message</artifactId>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

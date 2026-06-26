@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="008-create-sys-config" author="jove">
+        <comment>创建系统配置表</comment>
+
+        <createTable tableName="sys_config" remarks="系统配置表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="参数ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="config_name" type="VARCHAR(128)" remarks="参数名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="config_key" type="VARCHAR(128)" remarks="参数键名">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="config_value" type="VARCHAR(500)" remarks="参数键值"/>
+            <column name="config_type" type="CHAR(1)" defaultValue="N" remarks="是否内置（Y-是, N-否）"/>
+            <column name="remark" type="VARCHAR(500)" remarks="备注"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

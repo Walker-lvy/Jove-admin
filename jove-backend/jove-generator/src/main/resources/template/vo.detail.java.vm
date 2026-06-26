@@ -1,0 +1,29 @@
+package ${basePackage}.domain.vo.detail;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+#if($hasLocalDate)
+import java.time.LocalDateTime;
+#end
+#if($hasLocalDateOnly)
+import java.time.LocalDate;
+#end
+#if($table.functionName && $table.functionName != "")
+/**
+ * $table.functionName 详情响应
+ */
+#end
+@Data
+public class ${table.className}DetailVo {
+
+#foreach($col in $table.columns)
+#if($col.columnComment && $col.columnComment != "")
+    /** $col.columnComment */
+#end
+#if($col.javaType == "LocalDateTime")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+#end
+    private $col.javaType $col.javaField;
+
+#end
+}

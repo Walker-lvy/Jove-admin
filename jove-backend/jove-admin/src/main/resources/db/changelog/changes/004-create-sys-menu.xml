@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004-create-sys-menu" author="jove">
+        <comment>创建菜单权限表</comment>
+
+        <createTable tableName="sys_menu" remarks="菜单权限表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="菜单ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="parent_id" type="BIGINT" defaultValueNumeric="0" remarks="父菜单ID（0=顶级）"/>
+            <column name="menu_name" type="VARCHAR(64)" remarks="菜单名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="menu_type" type="CHAR(1)" remarks="类型：M-目录, C-菜单, F-按钮">
+                <constraints nullable="false"/>
+            </column>
+            <column name="path" type="VARCHAR(200)" remarks="路由地址"/>
+            <column name="component" type="VARCHAR(255)" remarks="前端组件路径"/>
+            <column name="permission" type="VARCHAR(128)" remarks="权限标识（如 system:user:list）"/>
+            <column name="icon" type="VARCHAR(128)" remarks="菜单图标"/>
+            <column name="sort" type="INT" defaultValueNumeric="0" remarks="排序"/>
+            <column name="visible" type="TINYINT" defaultValueNumeric="0" remarks="是否可见（0-显示, 1-隐藏）"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-正常, 1-停用）"/>
+            <column name="is_frame" type="TINYINT" defaultValueNumeric="1" remarks="是否外链（0-是, 1-否）"/>
+            <column name="is_cache" type="TINYINT" defaultValueNumeric="0" remarks="是否缓存（0-缓存, 1-不缓存）"/>
+            <column name="query_param" type="VARCHAR(255)" remarks="路由参数"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+        </createTable>
+
+        <createIndex tableName="sys_menu" indexName="idx_menu_parent_id">
+            <column name="parent_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

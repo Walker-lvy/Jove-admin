@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-sys-dept" author="jove">
+        <comment>创建部门/组织表</comment>
+
+        <createTable tableName="sys_dept" remarks="部门/组织表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="部门ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="parent_id" type="BIGINT" defaultValueNumeric="0" remarks="父部门ID（0=顶级）"/>
+            <column name="ancestors" type="VARCHAR(500)" defaultValue="0" remarks="祖级列表（如 0,1,100,101）"/>
+            <column name="dept_name" type="VARCHAR(64)" remarks="部门名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sort" type="INT" defaultValueNumeric="0" remarks="显示排序"/>
+            <column name="leader" type="VARCHAR(64)" remarks="负责人"/>
+            <column name="leader_id" type="BIGINT" remarks="负责人用户ID"/>
+            <column name="phone" type="VARCHAR(20)" remarks="联系电话"/>
+            <column name="email" type="VARCHAR(128)" remarks="邮箱"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-正常, 1-停用）"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+            <column name="deleted" type="TINYINT" defaultValueNumeric="0" remarks="逻辑删除（0-正常, 1-删除）"/>
+        </createTable>
+
+        <createIndex tableName="sys_dept" indexName="idx_dept_parent_id">
+            <column name="parent_id"/>
+        </createIndex>
+        <createIndex tableName="sys_dept" indexName="idx_dept_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

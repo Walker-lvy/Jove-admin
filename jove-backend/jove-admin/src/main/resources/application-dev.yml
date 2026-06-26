@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jove?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:CHANGE_ME_DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:CHANGE_ME_REDIS_PASSWORD}
+      database: ${REDIS_DATABASE:0}
+      timeout: 10000
+
+jove:
+  jwt:
+    secret: ${JOVE_JWT_SECRET:CHANGE_ME_JWT_SECRET_MUST_BE_AT_LEAST_256_BITS_LONG_FOR_HS256}
+    expiration: 86400000
+    header: Authorization
+    prefix: "Bearer "
+  file:
+    storage:
+      local:
+        base-path: ${UPLOAD_PATH:./upload}
+
+logging:
+  file:
+    path: ./logs
+  level:
+    com.jove: debug
+    com.jove.**.mapper: debug

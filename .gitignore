@@ -1,0 +1,179 @@
+# =========================
+# OS 系统文件
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# IDE / 编辑器
+# =========================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+
+# =========================
+# Java / Maven / Gradle
+# =========================
+target/
+out/
+.gradle/
+.mvn/timing.properties
+
+*.class
+*.jar
+*.war
+*.ear
+
+!mvnw
+!mvnw.cmd
+!.mvn/wrapper/maven-wrapper.properties
+!gradlew
+!gradlew.bat
+!gradle/wrapper/gradle-wrapper.properties
+
+# =========================
+# Spring Boot 日志 / 临时文件
+# =========================
+logs/
+*.log
+*.tmp
+*.temp
+
+# =========================
+# 配置文件 - 敏感信息
+# =========================
+application-local.yml
+application-local.yaml
+application-dev-local.yml
+application-dev-local.yaml
+application-prod.yml
+application-prod.yaml
+
+*.local
+.env
+.env.*
+!.env.example
+
+# =========================
+# 前端 Node / Vue / Vite
+# =========================
+node_modules/
+dist/
+dist-ssr/
+.cache/
+.temp/
+.vite/
+coverage/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# TypeScript / ESLint / 前端缓存
+# =========================
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# =========================
+# 打包产物
+# =========================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# =========================
+# 上传文件 / 本地存储文件
+# =========================
+upload/
+uploads/
+files/
+storage/
+data/
+temp/
+
+# =========================
+# Docker 本地数据
+# =========================
+docker/mysql/data/
+docker/redis/data/
+docker/minio/data/
+docker/logs/
+
+# =========================
+# 数据库备份
+# =========================
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+
+# =========================
+# XXL-JOB / Flowable / 本地运行缓存
+# =========================
+xxl-job/logs/
+flowable-temp/
+
+# =========================
+# 测试报告
+# =========================
+surefire-reports/
+failsafe-reports/
+test-output/
+allure-results/
+allure-report/
+
+# =========================
+# Mac / Windows 压缩包缓存
+# =========================
+__MACOSX/
+
+# =========================
+# 其他
+# =========================
+*.swp
+*.swo
+*.orig
+
+
+# =========================
+# Agent目录
+# =========================
+
+.qoder
+.codex
+.claude
+AGENTS.md
+.mimocode
+
+tools
+ode_modules
+dist
+dist-ssr
+report.html
+vite.config.*.timestamp*
+
+yarn.lock
+.pnpm-error.log*
+.pnpm-debug.log
+tests/**/coverage/
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+tsconfig.tsbuildinfo

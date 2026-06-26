@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 应用名（可被 application.yml 覆盖） -->
+    <springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="jove"/>
+
+    <!-- 异步队列大小（可被 logging.async.queue-size 覆盖） -->
+    <springProperty scope="context" name="ASYNC_QUEUE_SIZE" source="logging.async.queue-size" defaultValue="512"/>
+
+    <!-- 各环境默认日志目录，可通过 logging.file.path 覆盖 -->
+    <springProfile name="dev">
+        <springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="./logs/dev"/>
+    </springProfile>
+    <springProfile name="test">
+        <springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="./logs/test"/>
+    </springProfile>
+    <springProfile name="prod">
+        <springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="/var/log/jove"/>
+    </springProfile>
+    <springProfile name="!dev &amp; !test &amp; !prod">
+        <springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="./logs"/>
+    </springProfile>
+
+    <!-- 彩色日志格式 -->
+    <conversionRule class="org.springframework.boot.logging.logback.ColorConverter" conversionWord="clr"/>
+    <conversionRule class="org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter" conversionWord="wex"/>
+    <conversionRule class="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter" conversionWord="wEx"/>
+
+    <!-- 控制台输出（同步，便于开发调试） -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 全量日志文件（同步底层 Appender） -->
+    <appender name="FILE_ALL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP_NAME}.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP_NAME}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>3GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 错误日志文件（同步底层 Appender） -->
+    <appender name="FILE_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP_NAME}-error.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP_NAME}-error.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 异步全量日志（独立队列，避免阻塞业务线程） -->
+    <appender name="ASYNC_FILE_ALL" class="ch.qos.logback.classic.AsyncAppender">
+        <discardingThreshold>0</discardingThreshold>
+        <queueSize>${ASYNC_QUEUE_SIZE}</queueSize>
+        <neverBlock>true</neverBlock>
+        <includeCallerData>false</includeCallerData>
+        <appender-ref ref="FILE_ALL"/>
+    </appender>
+
+    <!-- 异步错误日志（独立队列，保证 ERROR 不被 INFO 淹没） -->
+    <appender name="ASYNC_FILE_ERROR" class="ch.qos.logback.classic.AsyncAppender">
+        <discardingThreshold>0</discardingThreshold>
+        <queueSize>256</queueSize>
+        <neverBlock>false</neverBlock>
+        <includeCallerData>false</includeCallerData>
+        <appender-ref ref="FILE_ERROR"/>
+    </appender>
+
+    <!-- 优雅关闭时刷盘 -->
+    <shutdownHook class="ch.qos.logback.core.hook.DelayingShutdownHook"/>
+
+    <!-- 开发环境：控制台 + 异步文件 -->
+    <springProfile name="dev">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE_ALL"/>
+            <appender-ref ref="ASYNC_FILE_ERROR"/>
+        </root>
+    </springProfile>
+
+    <!-- 测试环境：仅异步文件 -->
+    <springProfile name="test">
+        <root level="INFO">
+            <appender-ref ref="ASYNC_FILE_ALL"/>
+            <appender-ref ref="ASYNC_FILE_ERROR"/>
+        </root>
+    </springProfile>
+
+    <!-- 生产环境：仅异步文件，提高根日志级别 -->
+    <springProfile name="prod">
+        <root level="WARN">
+            <appender-ref ref="ASYNC_FILE_ALL"/>
+            <appender-ref ref="ASYNC_FILE_ERROR"/>
+        </root>
+    </springProfile>
+
+    <!-- 其他 profile 兜底 -->
+    <springProfile name="!dev &amp; !test &amp; !prod">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE_ALL"/>
+            <appender-ref ref="ASYNC_FILE_ERROR"/>
+        </root>
+    </springProfile>
+</configuration>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="002-create-sys-user" author="jove">
+        <comment>创建用户表</comment>
+
+        <createTable tableName="sys_user" remarks="用户表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="用户ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="dept_id" type="BIGINT" remarks="部门ID"/>
+            <column name="username" type="VARCHAR(64)" remarks="登录账号">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="VARCHAR(200)" remarks="密码（BCrypt加密）">
+                <constraints nullable="false"/>
+            </column>
+            <column name="nickname" type="VARCHAR(64)" remarks="用户昵称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(128)" remarks="邮箱"/>
+            <column name="phone" type="VARCHAR(20)" remarks="手机号"/>
+            <column name="gender" type="TINYINT" defaultValueNumeric="0" remarks="性别（0-未知, 1-男, 2-女）"/>
+            <column name="avatar" type="VARCHAR(500)" remarks="头像URL"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-正常, 1-停用）"/>
+            <column name="must_change_pwd" type="TINYINT" defaultValueNumeric="0"
+                    remarks="是否必须修改密码（0-否, 1-是，新用户默认1）">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pwd_update_time" type="DATETIME" remarks="密码最后更新时间"/>
+            <column name="lock_time" type="DATETIME" remarks="账号锁定截止时间（null=未锁定）"/>
+            <column name="login_ip" type="VARCHAR(128)" remarks="最后登录IP"/>
+            <column name="login_date" type="DATETIME" remarks="最后登录时间"/>
+            <column name="remark" type="VARCHAR(500)" remarks="备注"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+            <column name="deleted" type="TINYINT" defaultValueNumeric="0" remarks="逻辑删除（0-正常, 1-删除）"/>
+        </createTable>
+
+        <createIndex tableName="sys_user" indexName="idx_user_dept_id">
+            <column name="dept_id"/>
+        </createIndex>
+        <createIndex tableName="sys_user" indexName="idx_user_status">
+            <column name="status"/>
+        </createIndex>
+        <addForeignKeyConstraint baseTableName="sys_user" baseColumnNames="dept_id"
+                                 referencedTableName="sys_dept" referencedColumnNames="id"
+                                 constraintName="fk_user_dept" onDelete="SET NULL"/>
+    </changeSet>
+
+</databaseChangeLog>

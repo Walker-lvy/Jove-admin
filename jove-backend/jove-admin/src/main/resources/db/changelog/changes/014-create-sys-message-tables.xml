@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="014-create-sys-message-tables" author="jove">
+        <comment>创建站内信消息表和消息用户关联表</comment>
+
+        <createTable tableName="sys_message" remarks="站内信消息表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="消息ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(200)" remarks="消息标题">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content" type="TEXT" remarks="消息内容">
+                <constraints nullable="false"/>
+            </column>
+            <column name="msg_category" type="VARCHAR(20)" defaultValue="notification" remarks="消息分类：notification-通知, message-消息, announcement-公告"/>
+            <column name="receiver_type" type="VARCHAR(20)" defaultValue="user" remarks="接收方类型：all-全部 user-指定用户 dept-指定部门"/>
+            <column name="receiver_value" type="TEXT" remarks="接收方值，JSON 数组，all 时为 null"/>
+            <column name="receiver_snapshot" type="TEXT" remarks="发送时解析的接收人快照，JSON 数组"/>
+            <column name="send_type" type="VARCHAR(20)" defaultValue="instant" remarks="发送类型：instant-立即 scheduled-定时"/>
+            <column name="scheduled_time" type="DATETIME" remarks="定时发送时间"/>
+            <column name="send_status" type="VARCHAR(20)" defaultValue="draft" remarks="消息状态：draft-草稿 pending-待发 sending-发送中 sent-已发 cancelled-已取消 failed-失败"/>
+            <column name="sender_id" type="BIGINT" remarks="发送人ID"/>
+            <column name="sender_name" type="VARCHAR(64)" remarks="发送人名称"/>
+            <column name="link" type="VARCHAR(500)" remarks="关联链接"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+        </createTable>
+
+        <createTable tableName="sys_message_receiver" remarks="消息接收人表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="message_id" type="BIGINT" remarks="消息ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT" remarks="接收用户ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_read" type="TINYINT" defaultValueNumeric="0" remarks="是否已读：0-未读, 1-已读"/>
+            <column name="read_time" type="DATETIME" remarks="阅读时间"/>
+            <column name="push_status" type="VARCHAR(20)" defaultValue="pending" remarks="推送状态：pending-待推送 success-客户端ACK failed-拒绝"/>
+            <column name="push_channel" type="VARCHAR(20)" defaultValue="websocket" remarks="推送渠道：websocket"/>
+            <column name="push_time" type="DATETIME" remarks="ACK 时间"/>
+            <column name="is_revoked" type="TINYINT" defaultValueNumeric="0" remarks="是否撤回：0-否 1-是"/>
+            <column name="revoke_time" type="DATETIME" remarks="撤回时间"/>
+            <column name="create_time" type="DATETIME" defaultValueComputed="CURRENT_TIMESTAMP" remarks="创建时间">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="sys_message_receiver"
+                             columnNames="message_id, user_id"
+                             constraintName="uk_receiver_msg_user"/>
+
+        <createIndex tableName="sys_message_receiver" indexName="idx_receiver_user_unread">
+            <column name="user_id"/>
+            <column name="is_read"/>
+        </createIndex>
+        <createIndex tableName="sys_message_receiver" indexName="idx_receiver_msg">
+            <column name="message_id"/>
+        </createIndex>
+        <createIndex tableName="sys_message_receiver" indexName="idx_receiver_create_time">
+            <column name="create_time"/>
+        </createIndex>
+        <createIndex tableName="sys_message" indexName="idx_message_send_status">
+            <column name="send_type"/>
+            <column name="send_status"/>
+            <column name="scheduled_time"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

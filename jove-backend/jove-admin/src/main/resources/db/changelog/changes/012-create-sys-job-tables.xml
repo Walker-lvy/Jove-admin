@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="012-create-sys-job-tables" author="jove">
+        <comment>创建定时任务表和调度日志表</comment>
+
+        <createTable tableName="sys_job" remarks="定时任务表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="任务ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="job_name" type="VARCHAR(64)" remarks="任务名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="job_group" type="VARCHAR(64)" defaultValue="DEFAULT" remarks="任务组名">
+                <constraints nullable="false"/>
+            </column>
+            <column name="invoke_target" type="VARCHAR(500)" remarks="调用目标（beanName.methodName）">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cron_expression" type="VARCHAR(128)" remarks="Cron 表达式">
+                <constraints nullable="false"/>
+            </column>
+            <column name="misfire_policy" type="TINYINT" defaultValueNumeric="1"
+                    remarks="错失执行策略（1-立即执行, 2-执行一次, 3-放弃执行）"/>
+            <column name="concurrent" type="TINYINT" defaultValueNumeric="1"
+                    remarks="是否允许并发（0-禁止, 1-允许）"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0"
+                    remarks="状态（0-正常, 1-暂停）"/>
+            <column name="remark" type="VARCHAR(500)" remarks="备注"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+        </createTable>
+
+        <createTable tableName="sys_job_log" remarks="定时任务调度日志表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="日志ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="job_name" type="VARCHAR(64)" remarks="任务名称"/>
+            <column name="job_group" type="VARCHAR(64)" remarks="任务组名"/>
+            <column name="invoke_target" type="VARCHAR(500)" remarks="调用目标"/>
+            <column name="job_message" type="VARCHAR(500)" remarks="日志信息"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-成功, 1-失败）"/>
+            <column name="exception_info" type="TEXT" remarks="异常信息"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+        </createTable>
+
+        <createIndex tableName="sys_job_log" indexName="idx_job_log_time">
+            <column name="create_time"/>
+        </createIndex>
+
+        <insert tableName="sys_job">
+            <column name="id" valueNumeric="2"/>
+            <column name="job_name" value="定时消息扫描"/>
+            <column name="job_group" value="MESSAGE"/>
+            <column name="invoke_target" value="scheduledMessageTask.run()"/>
+            <column name="cron_expression" value="0 * * * * ?"/>
+            <column name="misfire_policy" valueNumeric="3"/>
+            <column name="concurrent" valueNumeric="0"/>
+            <column name="status" valueNumeric="0"/>
+            <column name="remark" value="扫描 sys_message 中已到期的定时消息并触发推送"/>
+            <column name="create_by" value="system"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

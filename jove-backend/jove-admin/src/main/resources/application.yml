@@ -1,0 +1,69 @@
+server:
+  port: 7777
+spring:
+  config:
+    import:
+      - classpath:jove-job.yml
+  application:
+    name: jove-admin
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.jove.**.domain.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+logging:
+  config: classpath:logback-spring.xml
+  file:
+    path: ./logs
+
+jove:
+  operation-log:
+    enabled: ${JOVE_OPERATION_LOG_ENABLED:true}
+  login-log:
+    enabled: ${JOVE_LOGIN_LOG_ENABLED:true}
+  captcha:
+    enabled: ${JOVE_CAPTCHA_ENABLED:false}
+  security:
+    login:
+      max-retry-count: 5
+      lock-duration: 1800000
+      error-count-expire: 600000
+  async:
+    log-executor:
+      core-size: 4
+      max-size: 8
+      queue-capacity: 1024
+      keep-alive-seconds: 60
+      thread-name-prefix: "log-async-"
+  message:
+    push:
+      executor:
+        core-size: 2
+        max-size: 4
+        queue-capacity: 1024
+        keep-alive-seconds: 60
+        thread-name-prefix: "msg-push-"
+    offline:
+      limit: ${JOVE_MESSAGE_OFFLINE_LIMIT:3}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jove</groupId>
+        <artifactId>jove-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>jove-file</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Jove File</name>
+    <description>Jove 文件存储模块 - 文件上传下载、存储策略抽象（本地/MinIO/OSS）</description>
+
+    <dependencies>
+        <!-- Jove Framework (MyBatis-Plus, Security, Redis) -->
+        <dependency>
+            <groupId>com.jove</groupId>
+            <artifactId>jove-framework</artifactId>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,28 @@
+package ${basePackage}.domain.dto.query;
+
+import com.jove.common.core.PageQuery;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+#if($hasLocalDate)
+import java.time.LocalDateTime;
+#end
+#if($hasLocalDateOnly)
+import java.time.LocalDate;
+#end
+#if($table.tableComment && $table.tableComment != "")
+/**
+ * $table.tableComment 查询条件
+ */
+#end
+@Data
+@EqualsAndHashCode(callSuper = true)
+public class ${table.className}Query extends PageQuery {
+
+#foreach($col in $table.queryColumns)
+#if($col.columnComment && $col.columnComment != "")
+    /** $col.columnComment */
+#end
+    private $col.javaType $col.javaField;
+
+#end
+}

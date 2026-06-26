@@ -1,0 +1,21 @@
+package ${basePackage}.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import ${basePackage}.domain.dto.form.${table.className}Form;
+import ${basePackage}.domain.dto.query.${table.className}Query;
+import ${basePackage}.domain.entity.${table.className};
+import ${basePackage}.domain.vo.detail.${table.className}DetailVo;
+import com.jove.common.core.PageResult;
+
+public interface I${table.className}Service extends IService<${table.className}> {
+
+    PageResult<${table.className}DetailVo> list(${table.className}Query query);
+
+    ${table.className}DetailVo getDetail(Long id);
+
+    void add(${table.className}Form form);
+
+    void edit(${table.className}Form form);
+
+    void remove(Long[] ids);
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<generator>
+    <project>
+        <name>jove-admin</name>
+        <basePath>../</basePath>
+        <author>jove</author>
+        <packageName>com.jove</packageName>
+        <moduleName>system</moduleName>
+    </project>
+
+    <datasource>
+        <url>jdbc:mysql://localhost:3306/jove?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=GMT%2B8</url>
+        <username>root</username>
+        <password>123456</password>
+    </datasource>
+
+    <tables>
+        <table tableName="sys_user" tplCategory="crud" businessName="user">
+            <functionName>用户管理</functionName>
+            <tableComment>用户信息表</tableComment>
+        </table>
+        <table tableName="sys_role" tplCategory="crud" businessName="role">
+            <functionName>角色管理</functionName>
+            <tableComment>角色信息表</tableComment>
+        </table>
+        <table tableName="sys_dept" tplCategory="crud" businessName="dept">
+            <functionName>部门管理</functionName>
+            <tableComment>部门信息表</tableComment>
+        </table>
+        <table tableName="sys_post" tplCategory="crud" businessName="post">
+            <functionName>岗位管理</functionName>
+            <tableComment>岗位信息表</tableComment>
+        </table>
+        <table tableName="sys_config" tplCategory="crud" businessName="config">
+            <functionName>参数配置</functionName>
+            <tableComment>参数配置表</tableComment>
+        </table>
+    </tables>
+</generator>

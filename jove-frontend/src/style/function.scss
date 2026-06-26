@@ -1,0 +1,43 @@
+@mixin flex($site: center, $item: center, $direction: false) {
+  display: flex;
+
+  @if ($site == left) {
+    justify-content: flex-start;
+  }
+
+  @if ($site == right) {
+    justify-content: flex-end;
+  }
+
+  @if ($site == center) {
+    justify-content: center;
+  }
+
+  @if ($site == both) {
+    justify-content: space-between;
+  }
+
+  @if ($item == top) {
+    align-items: flex-start;
+  }
+
+  @if ($item == bottom) {
+    align-items: flex-end;
+  }
+
+  @if ($item == center) {
+    align-items: center;
+  }
+
+  @if ($item == text) {
+    align-items: baseline;
+  }
+
+  @if ($item == all) {
+    align-items: stretch;
+  }
+
+  @if ($direction == true) {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,28 @@
+package ${basePackage}.domain.dto.form;
+
+import lombok.Data;
+#if($hasLocalDate)
+import java.time.LocalDateTime;
+#end
+#if($hasLocalDateOnly)
+import java.time.LocalDate;
+#end
+#if($table.tableComment && $table.tableComment != "")
+/**
+ * $table.tableComment 表单
+ */
+#end
+@Data
+public class ${table.className}Form {
+
+#foreach($col in $table.formColumns)
+#if($col.columnComment && $col.columnComment != "")
+    /** $col.columnComment */
+#end
+#if($col.isRequired() && $col.javaType == "String")
+    @jakarta.validation.constraints.NotBlank(message = "$col.columnComment不能为空")
+#end
+    private $col.javaType $col.javaField;
+
+#end
+}

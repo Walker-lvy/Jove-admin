@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="006-create-sys-relation-tables" author="jove">
+        <comment>创建关联表（用户角色、角色菜单、角色部门数据权限、用户岗位）</comment>
+
+        <!-- 用户-角色关联表 -->
+        <createTable tableName="sys_user_role" remarks="用户-角色关联表">
+            <column name="user_id" type="BIGINT" remarks="用户ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role_id" type="BIGINT" remarks="角色ID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="sys_user_role" columnNames="user_id,role_id" constraintName="pk_user_role"/>
+
+        <!-- 角色-菜单关联表 -->
+        <createTable tableName="sys_role_menu" remarks="角色-菜单关联表">
+            <column name="role_id" type="BIGINT" remarks="角色ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="menu_id" type="BIGINT" remarks="菜单ID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="sys_role_menu" columnNames="role_id,menu_id" constraintName="pk_role_menu"/>
+
+        <!-- 角色-数据权限部门关联表 -->
+        <createTable tableName="sys_role_dept" remarks="角色-数据权限部门关联表（data_scope=2时使用）">
+            <column name="role_id" type="BIGINT" remarks="角色ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dept_id" type="BIGINT" remarks="部门ID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="sys_role_dept" columnNames="role_id,dept_id" constraintName="pk_role_dept"/>
+
+        <!-- 用户-岗位关联表 -->
+        <createTable tableName="sys_user_post" remarks="用户-岗位关联表">
+            <column name="user_id" type="BIGINT" remarks="用户ID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="post_id" type="BIGINT" remarks="岗位ID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="sys_user_post" columnNames="user_id,post_id" constraintName="pk_user_post"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,63 @@
+package ${basePackage}.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.jove.common.core.PageResult;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+import ${basePackage}.domain.dto.form.${table.className}Form;
+import ${basePackage}.domain.dto.query.${table.className}Query;
+import ${basePackage}.domain.entity.${table.className};
+import ${basePackage}.domain.vo.detail.${table.className}DetailVo;
+import ${basePackage}.mapper.${table.className}Mapper;
+import ${basePackage}.service.I${table.className}Service;
+
+@Service
+@RequiredArgsConstructor
+public class ${table.className}ServiceImpl extends ServiceImpl<${table.className}Mapper, ${table.className}> implements I${table.className}Service {
+
+    @Override
+    public PageResult<${table.className}DetailVo> list(${table.className}Query query) {
+        Page<${table.className}> page = new Page<>(query.getPageNum(), query.getPageSize());
+        LambdaQueryWrapper<${table.className}> wrapper = new LambdaQueryWrapper<>();
+        #foreach($col in $table.queryColumns)
+        wrapper.eq(query.get$col.javaField.substring(0,1).toUpperCase()$col.javaField.substring(1)() != null, ${table.className}::get$col.javaField.substring(0,1).toUpperCase()$col.javaField.substring(1), query.get$col.javaField.substring(0,1).toUpperCase()$col.javaField.substring(1)());
+        #end
+        wrapper.orderByDesc(${table.className}::getCreateTime);
+        Page<${table.className}> result = page(page, wrapper);
+        return PageResult.of(result.convert(this::toDetailVo));
+    }
+
+    @Override
+    public ${table.className}DetailVo getDetail(Long id) {
+        return toDetailVo(getById(id));
+    }
+
+    @Override
+    public void add(${table.className}Form form) {
+        ${table.className} entity = new ${table.className}();
+        BeanUtils.copyProperties(form, entity);
+        save(entity);
+    }
+
+    @Override
+    public void edit(${table.className}Form form) {
+        ${table.className} entity = new ${table.className}();
+        BeanUtils.copyProperties(form, entity);
+        updateById(entity);
+    }
+
+    @Override
+    public void remove(Long[] ids) {
+        removeByIds(java.util.Arrays.asList(ids));
+    }
+
+    private ${table.className}DetailVo toDetailVo(${table.className} entity) {
+        if (entity == null) return null;
+        ${table.className}DetailVo vo = new ${table.className}DetailVo();
+        BeanUtils.copyProperties(entity, vo);
+        return vo;
+    }
+}

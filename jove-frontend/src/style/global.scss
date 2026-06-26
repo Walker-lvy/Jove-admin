@@ -1,0 +1,31 @@
+.theme {
+  color: var(--theme);
+}
+
+.red {
+  color: var(--red);
+}
+
+.btn {
+  cursor: pointer;
+}
+
+.textarea {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.clearfix {
+  &::after {
+    display: block;
+    height: 0;
+    clear: both;
+    font-size: 0;
+    visibility: hidden;
+    content: " ";
+  }
+}
+
+.fwb {
+  font-weight: bold;
+}

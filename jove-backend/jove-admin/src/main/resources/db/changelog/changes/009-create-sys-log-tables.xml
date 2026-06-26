@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="009-create-sys-log-tables" author="jove">
+        <comment>创建操作日志表和登录日志表</comment>
+
+        <!-- 操作日志表 -->
+        <createTable tableName="sys_oper_log" remarks="操作日志表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="日志ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(64)" remarks="模块标题"/>
+            <column name="business_type" type="TINYINT" defaultValueNumeric="0"
+                    remarks="业务类型（0-其它, 1-新增, 2-修改, 3-删除, 4-授权, 5-导出, 6-导入）"/>
+            <column name="method" type="VARCHAR(200)" remarks="方法名称"/>
+            <column name="request_method" type="VARCHAR(10)" remarks="请求方式"/>
+            <column name="operator_type" type="TINYINT" defaultValueNumeric="0"
+                    remarks="操作类别（0-其它, 1-后台, 2-手机端）"/>
+            <column name="oper_name" type="VARCHAR(64)" remarks="操作人员"/>
+            <column name="dept_name" type="VARCHAR(64)" remarks="部门名称"/>
+            <column name="oper_url" type="VARCHAR(500)" remarks="请求URL"/>
+            <column name="oper_ip" type="VARCHAR(128)" remarks="操作IP"/>
+            <column name="oper_location" type="VARCHAR(256)" remarks="操作地点（IP归属地）"/>
+            <column name="oper_param" type="TEXT" remarks="请求参数"/>
+            <column name="json_result" type="TEXT" remarks="返回结果"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-正常, 1-异常）"/>
+            <column name="error_msg" type="TEXT" remarks="错误消息"/>
+            <column name="oper_time" type="DATETIME" remarks="操作时间"/>
+            <column name="cost_time" type="BIGINT" defaultValueNumeric="0" remarks="消耗时间（毫秒）"/>
+        </createTable>
+        <createIndex tableName="sys_oper_log" indexName="idx_oper_log_time">
+            <column name="oper_time"/>
+        </createIndex>
+        <createIndex tableName="sys_oper_log" indexName="idx_oper_log_business_type">
+            <column name="business_type"/>
+        </createIndex>
+
+        <!-- 登录日志表 -->
+        <createTable tableName="sys_login_log" remarks="登录日志表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="日志ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="username" type="VARCHAR(64)" remarks="登录账号"/>
+            <column name="login_ip" type="VARCHAR(128)" remarks="登录IP"/>
+            <column name="login_location" type="VARCHAR(256)" remarks="IP归属地"/>
+            <column name="browser" type="VARCHAR(64)" remarks="浏览器类型"/>
+            <column name="os" type="VARCHAR(64)" remarks="操作系统"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="0" remarks="状态（0-成功, 1-失败）"/>
+            <column name="msg" type="VARCHAR(500)" remarks="提示消息"/>
+            <column name="login_time" type="DATETIME" remarks="登录时间"/>
+        </createTable>
+        <createIndex tableName="sys_login_log" indexName="idx_login_log_time">
+            <column name="login_time"/>
+        </createIndex>
+        <createIndex tableName="sys_login_log" indexName="idx_login_log_username">
+            <column name="username"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

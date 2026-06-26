@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="007-create-sys-dict" author="jove">
+        <comment>创建字典表：单表两层结构，类型节点和数据节点共表存储</comment>
+
+        <createTable tableName="sys_dict" remarks="字典表">
+            <column name="id" type="BIGINT" autoIncrement="true" remarks="字典ID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="parent_id" type="BIGINT" defaultValueNumeric="0" remarks="父节点ID，0表示字典类型">
+                <constraints nullable="false"/>
+            </column>
+            <column name="node_type" type="TINYINT" defaultValueNumeric="1" remarks="节点类型：1=字典类型 2=字典数据">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dict_name" type="VARCHAR(128)" remarks="字典名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dict_type" type="VARCHAR(128)" remarks="字典类型编码，数据节点冗余父类型编码">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dict_value" type="VARCHAR(128)" remarks="字典键值，仅数据节点使用"/>
+            <column name="css_class" type="VARCHAR(128)" remarks="CSS样式类"/>
+            <column name="list_class" type="VARCHAR(128)" defaultValue="default" remarks="列表回显样式"/>
+            <column name="sort" type="INT" defaultValueNumeric="0" remarks="排序"/>
+            <column name="status" type="TINYINT" defaultValueNumeric="1" remarks="状态：0=停用 1=正常"/>
+            <column name="is_default" type="TINYINT" defaultValueNumeric="0" remarks="是否默认值"/>
+            <column name="is_system" type="TINYINT" defaultValueNumeric="0" remarks="是否系统内置"/>
+            <column name="remark" type="VARCHAR(500)" remarks="备注"/>
+            <column name="create_by" type="VARCHAR(64)" remarks="创建者"/>
+            <column name="create_time" type="DATETIME" remarks="创建时间"/>
+            <column name="update_by" type="VARCHAR(64)" remarks="更新者"/>
+            <column name="update_time" type="DATETIME" remarks="更新时间"/>
+            <column name="deleted" type="TINYINT" defaultValueNumeric="0" remarks="逻辑删除"/>
+        </createTable>
+
+        <createIndex tableName="sys_dict" indexName="idx_dict_parent">
+            <column name="parent_id"/>
+            <column name="sort"/>
+        </createIndex>
+
+        <createIndex tableName="sys_dict" indexName="idx_dict_type_node">
+            <column name="dict_type"/>
+            <column name="node_type"/>
+            <column name="status"/>
+            <column name="sort"/>
+        </createIndex>
+
+        <addUniqueConstraint
+                tableName="sys_dict"
+                columnNames="parent_id, dict_value"
+                constraintName="uk_dict_parent_value"/>
+
+        <comment>初始化字典数据</comment>
+
+        <insert tableName="sys_dict">
+            <column name="id" valueNumeric="1"/>
+            <column name="parent_id" valueNumeric="0"/>
+            <column name="node_type" valueNumeric="1"/>
+            <column name="dict_name" value="用户性别"/>
+            <column name="dict_type" value="sys_user_sex"/>
+            <column name="sort" valueNumeric="0"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="is_system" valueNumeric="1"/>
+            <column name="create_by" value="system"/>
+            <column name="deleted" valueNumeric="0"/>
+        </insert>
+
+        <insert tableName="sys_dict">
+            <column name="id" valueNumeric="2"/>
+            <column name="parent_id" valueNumeric="1"/>
+            <column name="node_type" valueNumeric="2"/>
+            <column name="dict_name" value="男"/>
+            <column name="dict_type" value="sys_user_sex"/>
+            <column name="dict_value" value="1"/>
+            <column name="sort" valueNumeric="1"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="is_default" valueNumeric="0"/>
+            <column name="is_system" valueNumeric="1"/>
+            <column name="create_by" value="system"/>
+            <column name="deleted" valueNumeric="0"/>
+        </insert>
+
+        <insert tableName="sys_dict">
+            <column name="id" valueNumeric="3"/>
+            <column name="parent_id" valueNumeric="1"/>
+            <column name="node_type" valueNumeric="2"/>
+            <column name="dict_name" value="女"/>
+            <column name="dict_type" value="sys_user_sex"/>
+            <column name="dict_value" value="0"/>
+            <column name="sort" valueNumeric="2"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="is_default" valueNumeric="0"/>
+            <column name="is_system" valueNumeric="1"/>
+            <column name="create_by" value="system"/>
+            <column name="deleted" valueNumeric="0"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
